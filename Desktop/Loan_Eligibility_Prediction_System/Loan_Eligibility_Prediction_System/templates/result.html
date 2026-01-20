@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .result { max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        .approved { background-color: #d4edda; border-color: #c3e6cb; }
+        .not-approved { background-color: #f8d7da; border-color: #f5c6cb; }
+        h1 { color: #333; }
+        p { margin: 10px 0; }
+        a { color: #007bff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="result {{ 'approved' if prediction == 'Approved' else 'not-approved' }}">
+        <h1>Prediction Result</h1>
+        <p><strong>Loan Status:</strong> {{ prediction }}</p>
+        <h2>Applicant Details:</h2>
+        <p><strong>Loan ID:</strong> {{ data.Loan_ID }}</p>
+        <p><strong>Gender:</strong> {{ data.Gender }}</p>
+        <p><strong>Married:</strong> {{ data.Married }}</p>
+        <p><strong>Dependents:</strong> {{ data.Dependents }}</p>
+        <p><strong>Education:</strong> {{ data.Education }}</p>
+        <p><strong>Self Employed:</strong> {{ data.Self_Employed }}</p>
+        <p><strong>Applicant Income:</strong> ${{ data.ApplicantIncome }}</p>
+        <p><strong>Coapplicant Income:</strong> ${{ data.CoapplicantIncome }}</p>
+        <p><strong>Loan Amount:</strong> ${{ data.LoanAmount }}</p>
+        <p><strong>Loan Amount Term:</strong> {{ data.Loan_Amount_Term }} months</p>
+        <p><strong>Credit History:</strong> {{ 'Good' if data.Credit_History == 1 else 'Bad' }}</p>
+        <p><strong>Property Area:</strong> {{ data.Property_Area }}</p>
+        <br>
+        <a href="/">Make Another Prediction</a>
+    </div>
+</body>
+</html>
